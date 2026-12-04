@@ -1,0 +1,333 @@
+
+/* ==============================
+   NAVIGATION / TIMELINE CONTROLS
+============================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.navigation-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.navigation-controls button,
+.navigation-controls select {
+    padding: 8px 12px;
+    border: 1px solid #344763;
+    border-radius: 6px;
+    background: #17243a;
+    color: #dceaff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.navigation-controls button:hover {
+    background: #294363;
+}
+
+.primary-button {
+    background: #315b9b !important;
+    border-color: #60a5fa !important;
+    color: white !important;
+}
+
+/* ==============================
+   TIMELINE SCROLL
+============================== */
+
+.timeline-wrapper {
+    width: 100%;
+    max-height: 650px;
+    overflow: auto;
+    background: #202020;
+    border: 1px solid #293955;
+    border-radius: 9px;
+    scrollbar-color: #888 #111c30;
+   
+}
+
+.timeline-content {
+    min-width: 100%;
+}
+
+/* ==============================
+   TIMELINE HEADER
+============================== */
+
+.timeline-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #17243a;
+    border-bottom: 1px solid #344763;
+  
+}
+
+.timeline-row {
+    display: flex;
+}
+
+.month-row {
+    height: 40px;
+    border-bottom: 1px solid #293955;
+}
+
+.day-row {
+    height: 48px;
+}
+
+.timeline-cell {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 0 10px;
+    border-right: 1px solid #293955;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.month-cell {
+    color: #9aabc5;
+    font-weight: 600;
+}
+
+.day-cell {
+    color: #9aabc5;
+    font-size: 11px;
+}
+
+.day-cell.current-day {
+    background: #234b7a;
+    color: white;
+    font-weight: 700;
+    border-bottom: 2px solid #60a5fa;
+}
+
+/* ==============================
+   TIMELINE BODY
+============================== */
+
+.timeline-body {
+    position: relative;
+    min-height: 450px;
+    background-color: #202020;
+}
+
+.current-day-column {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: rgba(59, 130, 246, 0.10);
+    border-left: 1px solid rgba(96, 165, 250, 0.35);
+    border-right: 1px solid rgba(96, 165, 250, 0.35);
+    pointer-events: none;
+}
+
+.entries-layer {
+    position: relative;
+    min-height: 450px;
+}
+
+/* ==============================
+   JOURNAL CARDS
+============================== */
+
+.journal-card {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 75px;
+    max-height: 100px;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid #315b9b;
+    border-radius: 7px;
+    background: #000000b8;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    z-index: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.journal-card:hover {
+    background: #2c85c0;
+    border-color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+.journal-card h3 {
+    margin: 0 0 8px;
+    padding-right: 20px;
+    overflow-wrap: anywhere;
+    color: #e5efff;
+    font-size: 12px;
+}
+
+.journal-card p {
+    margin: 0;
+    color: #9ab7df;
+    font-size: 10px;
+}
+
+/* ==============================
+   DELETE BUTTON
+============================== */
+
+.delete-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #9aabc5;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.delete-icon:hover {
+    background: #8b3030;
+    color: white;
+}
+
+/* ==============================
+   EMPTY STATE & ENTRY COUNT
+============================== */
+
+.empty-timeline {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #71839f;
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.entry-count {
+    margin-top: 10px;
+    color: #9aabc5;
+    font-size: 12px;
+}
+
+/* ==============================
+   SCROLLBARS
+============================== */
+
+.timeline-wrapper::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-track {
+    background: #111c30;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.timeline-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* ==============================
+   TIMELINE SEARCH
+============================== */
+
+.timeline-search {
+    position: relative;
+    width: 280px;
+}
+
+.timeline-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #344763;
+    border-radius: 6px;
+    background: #17243a;
+    color: #dceaff;
+    font-size: 12px;
+}
+
+.timeline-search input::placeholder {
+    color: #9aabc5;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+}
+
+.search-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.search-result:hover {
+    background: #f3f3f3;
+}
+
+.search-result span,
+.no-search-results {
+    font-size: 12px;
+    color: #777;
+}
+
+.no-search-results {
+    padding: 10px;
+}
+
+/* ==============================
+   RESPONSIVE LAYOUT
+============================== */
+
+@media (max-width: 650px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .navigation-controls {
+        width: 100%;
+    }
+
+    .timeline-search {
+        width: 100%;
+    }
+}

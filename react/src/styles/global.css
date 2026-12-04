@@ -1,0 +1,27 @@
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+* {
+    font-family: 'JetBrains Mono', monospace;
+    box-sizing: border-box;
+}
+body{ 
+    background-color:#202020; ;
+
+}
+#tagline {
+     
+    padding-left: 25px;
+}
+.app {
+    min-height: 100vh;
+    background: #202020;
+    color: #e5eaf5;
+    font-size: 16px;
+
+    --app-bg: #202020;
+    --app-text: #e5eaf5;
+    --panel-bg: #292929;
+    --border-color: #444;
+    --button-bg: #383838;
+}
